@@ -16,7 +16,7 @@ pub const Backend = enum {
                 .epoll
             else
                 .io_uring,
-            .ios, .macos, .visionos => .kqueue,
+            .ios, .maccatalyst, .macos, .visionos => .kqueue,
             .freebsd => .kqueue,
             .wasi => .wasi_poll,
             .windows => .iocp,
@@ -34,7 +34,7 @@ pub const Backend = enum {
                 &.{.epoll}
             else
                 &.{ .io_uring, .epoll },
-            .ios, .macos, .visionos => &.{.kqueue},
+            .ios, .maccatalyst, .macos, .visionos => &.{.kqueue},
             .freebsd => &.{.kqueue},
             .wasi => &.{.wasi_poll},
             .windows => &.{.iocp},

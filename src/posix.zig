@@ -427,7 +427,7 @@ pub fn write(fd: posix.fd_t, bytes: []const u8) WriteError!usize {
 
     const max_count = switch (builtin.os.tag) {
         .linux => 0x7ffff000,
-        .macos, .ios, .watchos, .tvos, .visionos => maxInt(i32),
+        .macos, .ios, .maccatalyst, .watchos, .tvos, .visionos => maxInt(i32),
         else => maxInt(isize),
     };
 
@@ -462,7 +462,7 @@ pub fn read(fd: posix.fd_t, buf: []u8) ReadError!usize {
 
     const max_count = switch (builtin.os.tag) {
         .linux => 0x7ffff000,
-        .macos, .ios, .watchos, .tvos, .visionos => maxInt(i32),
+        .macos, .ios, .maccatalyst, .watchos, .tvos, .visionos => maxInt(i32),
         else => maxInt(isize),
     };
 
@@ -491,7 +491,7 @@ pub fn pwrite(fd: posix.fd_t, bytes: []const u8, offset: u64) PWriteError!usize 
 
     const max_count = switch (builtin.os.tag) {
         .linux => 0x7ffff000,
-        .macos, .ios, .watchos, .tvos, .visionos => maxInt(i32),
+        .macos, .ios, .maccatalyst, .watchos, .tvos, .visionos => maxInt(i32),
         else => maxInt(isize),
     };
 
@@ -525,7 +525,7 @@ pub fn pread(fd: posix.fd_t, buf: []u8, offset: u64) PReadError!usize {
 
     const max_count = switch (builtin.os.tag) {
         .linux => 0x7ffff000,
-        .macos, .ios, .watchos, .tvos, .visionos => maxInt(i32),
+        .macos, .ios, .maccatalyst, .watchos, .tvos, .visionos => maxInt(i32),
         else => maxInt(isize),
     };
 
